@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>GRIHAPRAVESHAM | Naveen Jewellers</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root { --gold: #C5A059; --dark-gold: #8E6F3E; --cream: #FCFBF7; }
+        body, html { height: 100%; margin: 0; font-family: 'Montserrat', sans-serif; background-color: var(--cream); color: #2D2D2D; overflow-x: hidden; }
+        
+        .serif-gold { font-family: 'Cinzel', serif; color: var(--dark-gold); letter-spacing: 0.15em; font-weight: 900; }
+        .header-bg { background: linear-gradient(135deg, #8E6F3E 0%, #C5A059 50%, #8E6F3E 100%); }
+        
+        #full-screen-timer {
+            display: none; height: 100vh; width: 100vw; position: fixed;
+            top: 0; left: 0; z-index: 100; flex-direction: column;
+            justify-content: center; align-items: center; text-align: center;
+        }
+
+        .menu-card {
+            background: white; border: 1px solid rgba(197, 160, 89, 0.25);
+            border-radius: 1.5rem; padding: 2rem; box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+
+        .active-now { border: 3px solid var(--gold); background-color: #FFFDF9; box-shadow: 0 20px 40px rgba(142, 111, 62, 0.2); }
+        .hidden { display: none !important; }
+        
+        /* Larger Timer Values */
+        .timer-val { font-size: 3.5rem; font-weight: 200; line-height: 1; display: block; }
+        .timer-label { font-size: 10px; text-transform: uppercase; letter-spacing: 0.2em; font-weight: 800; opacity: 0.7; }
+    </style>
+</head>
+<body>
+
+    <div id="full-screen-timer" class="header-bg text-white">
+        <h2 class="serif-gold text-white text-xl mb-4 opacity-80">Welcome to</h2>
+        <h1 class="serif-gold text-white text-4xl md:text-6xl mb-12">GRIHAPRAVESHAM</h1>
+        
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-12">
+            <div><span id="fs-d" class="timer-val">00</span><span class="timer-label">Days</span></div>
+            <div><span id="fs-h" class="timer-val">00</span><span class="timer-label">Hours</span></div>
+            <div><span id="fs-m" class="timer-val">00</span><span class="timer-label">Mins</span></div>
+            <div><span id="fs-s" class="timer-val" style="color: var(--gold-light);">00</span><span class="timer-label">Secs</span></div>
+        </div>
+        
+        <div class="mt-20 opacity-60">
+            <p class="serif-gold text-white text-sm">Naveen Jewellers</p>
+            <p class="text-[10px] tracking-widest uppercase">Chikaballapur</p>
+        </div>
+    </div>
+
+    <div id="menu-view" class="hidden">
+        <header class="header-bg text-white pt-10 pb-16 px-6 text-center shadow-xl">
+            <h1 class="serif-gold text-white text-3xl mb-2">GRIHAPRAVESHAM</h1>
+            <p id="current-day-label" class="text-[12px] tracking-[0.3em] uppercase font-bold opacity-90"></p>
+        </header>
+
+        <main id="menu-container" class="max-w-md mx-auto px-6 -mt-8 space-y-8 relative z-10"></main>
+
+        <footer class="mt-20 text-center px-8 pb-12">
+            <p class="text-[10px] tracking-widest text-gray-400 uppercase mb-2 font-bold">Event Managed By</p>
+            <p class="serif-gold text-lg font-bold">Aryan's Event Organisers</p>
+            <div class="mt-4 mb-10">
+                <a href="https://wa.me/917019972422?text=Got%20your%20number%20from%20smart%20menu" 
+                   class="px-8 py-3 rounded-full border-2 border-gold/40 text-sm font-extrabold text-dark-gold inline-block">
+                    Contact Abhilash
+                </a>
+            </div>
+            <div class="pt-6 border-t border-gray-100">
+                <a href="https://wa.me/916363797685?text=I%20want%20a%20smart%20menu%20for%20my%20event" 
+                   class="text-[11px] font-bold text-gray-400">
+                    Powered by <span class="text-blue-600 underline">Blue Ticks Innovations PVT LTD</span>
+                </a>
+            </div>
+        </footer>
+    </div>
+
+    <div id="dev-controls" style="position: fixed; bottom: 20px; right: 20px; z-index: 999; display: flex; flex-direction: column; gap: 5px;">
+        <button onclick="setDevMode('timer')" style="background: #333; color: white; padding: 5px 10px; border-radius: 5px; font-size: 10px;">DEV: Timer</button>
+        <button onclick="setDevMode('24')" style="background: #333; color: white; padding: 5px 10px; border-radius: 5px; font-size: 10px;">DEV: Jan 24</button>
+        <button onclick="setDevMode('25')" style="background: #333; color: white; padding: 5px 10px; border-radius: 5px; font-size: 10px;">DEV: Jan 25</button>
+    </div>
+
+    <script>
+        const MENU_DATA = [
+            { id: "dinner-24", date: 24, title: "PM DINNER", time: "6:00 PM ONWARDS", start: 18.0, items: ["Wet Tissue", "Salt", "Pickle", "Toor Dall Chutney", "Mix Veg Palyam", "Papad", "Kaju Onion Pakoda", "Kaju Peas Rice + Gravy", "Phulkha", "Veg Curry", "Cooked Rice", "Mix Veg Sambar", "Lemon Rasam", "Curds"] },
+            { id: "breakfast-25", date: 25, title: "8 AM & FAST", time: "7:00 AM - 10:30 AM", start: 7.0, items: ["Wet Tissue", "Saigo Idli", "MTR Sagu", "Vada", "Sambar", "Upma/Pesarattu with Ginger Chutney", "Ghee Pongal with Tamarind Goju", "Kashi Halva", "Ragi Halbai", "Coffee", "Tea", "300ml Water Bottles"] },
+            { id: "brunch-25", date: 25, title: "BRUNCH", time: "11:00 AM - 12:30 PM", start: 11.0, items: ["Pudina Amm Panna Juice", "Blueberry Milkshake with Boba", "Veg Lollipop + Sauce"] },
+            { id: "lunch-25", date: 25, title: "LUNCH", time: "1:00 PM - 3:30 PM", start: 13.0, special: "Bale Dindu Specialty", items: ["Wet Tissue", "Pink Salt, Mango Pickle", "Onion, Majige Manasinaki", "Ghee, Tamboola", "Bale Dindina Kosumbri", "Mushroom Pepper Semi Gravy", "Rajma Palyam", "Banana Rava Fry", "Habe Kadubu", "Jamoon and Carrot Holige", "Bili Holige", "Hitakavars", "Wet Dates Payasam", "Brinjal Biryani (Donne)", "Cooked Rice", "Andhra Pappu", "Madras Rasam", "Curds", "Sweet Beeda", "Butter Scotch Ice Cream", "Banana", "Digestive Drink (Pineapple)"] }
+        ];
+
+        let devDay = null;
+        let apiTimeOffset = 0; // Difference between API time and local time
+
+        async function syncTime() {
+            try {
+                const response = await fetch('https://worldtimeapi.org/api/timezone/Asia/Kolkata');
+                const data = await response.json();
+                const networkTime = new Date(data.datetime).getTime();
+                const localTime = new Date().getTime();
+                apiTimeOffset = networkTime - localTime;
+            } catch (e) {
+                console.log("Time sync failed, using local device time.");
+            }
+        }
+
+        function getISTTime() {
+            return new Date(new Date().getTime() + apiTimeOffset);
+        }
+
+        function updateUI() {
+            const now = getISTTime();
+            const currentDay = devDay || now.getDate();
+            const currentMonth = now.getMonth(); 
+
+            // If before Jan 24 (6 PM is first event), show timer
+            if (currentDay < 24 && currentMonth === 0 && !devDay) {
+                document.getElementById('full-screen-timer').style.display = 'flex';
+                document.getElementById('menu-view').classList.add('hidden');
+                updateTimer();
+            } else {
+                document.getElementById('full-screen-timer').style.display = 'none';
+                document.getElementById('menu-view').classList.remove('hidden');
+                renderMenu(currentDay, now.getHours() + (now.getMinutes()/60));
+            }
+        }
+
+        function updateTimer() {
+            const target = new Date("January 24, 2026 18:00:00").getTime();
+            const diff = target - getISTTime().getTime();
+            
+            if (diff > 0) {
+                document.getElementById('fs-d').innerText = String(Math.floor(diff / (1000 * 60 * 60 * 24))).padStart(2, '0');
+                document.getElementById('fs-h').innerText = String(Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60))).padStart(2, '0');
+                document.getElementById('fs-m').innerText = String(Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60))).padStart(2, '0');
+                document.getElementById('fs-s').innerText = String(Math.floor((diff % (1000 * 60)) / 1000)).padStart(2, '0');
+            } else {
+                updateUI(); // Switch to menu view if time is up
+            }
+        }
+
+        function renderMenu(day, time) {
+            const container = document.getElementById('menu-container');
+            const label = document.getElementById('current-day-label');
+            container.innerHTML = "";
+            label.innerText = (day == 24) ? "Saturday, Jan 24" : "Sunday, Jan 25";
+
+            MENU_DATA.filter(m => m.date == day).forEach(section => {
+                const isActive = (time >= section.start && time < (section.start + 3));
+                container.innerHTML += `
+                    <section class="menu-card ${isActive ? 'active-now' : ''}">
+                        <h2 class="serif-gold text-2xl font-black mb-1">${section.title}</h2>
+                        <p class="text-[10px] font-bold text-gray-400 mb-4 tracking-widest">${section.time}</p>
+                        ${section.special ? `<div class="bg-amber-50 p-2 mb-3 border-l-4 border-gold text-xs font-bold italic text-dark-gold">Note: ${section.special}</div>` : ''}
+                        <ul class="space-y-3">
+                            ${section.items.map(item => `<li class="text-[1.05rem] font-medium flex items-start gap-3"><span class="mt-2 w-1.5 h-1.5 bg-gold rounded-full flex-shrink-0"></span>${item}</li>`).join('')}
+                        </ul>
+                    </section>`;
+            });
+        }
+
+        function setDevMode(mode) {
+            if (mode === 'timer') { devDay = null; document.getElementById('full-screen-timer').style.display = 'flex'; document.getElementById('menu-view').classList.add('hidden'); }
+            else { devDay = parseInt(mode); updateUI(); }
+        }
+
+        // Initialize
+        syncTime();
+        setInterval(updateTimer, 1000);
+        setInterval(updateUI, 1000); 
+        updateUI();
+    </script>
+</body>
+</html>
