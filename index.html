@@ -6,6 +6,9 @@
   <title>GRIHAPRAVESHAM Smart Menu</title>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com"></script>
+  <!-- AOS Animate On Scroll Library -->
+  <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
   <style>
     body {
       background: #FCFBF7;
@@ -39,6 +42,42 @@
       text-align: center;
       margin-bottom: 1.5rem;
       word-break: break-word;
+    }
+    .menu-section-title {
+      color: #fff !important;
+      font-family: 'Cinzel', serif;
+      font-weight: bold;
+      text-shadow: 0 2px 8px #8E6F3E55;
+    }
+    .menu-dish-item {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 600;
+      color: #b08a3e;
+      letter-spacing: 0.01em;
+      font-size: 1.08em;
+      opacity: 0;
+      transform: translateY(30px);
+      animation: menuStaggerUp 0.6s cubic-bezier(.23,1.02,.57,1.01) forwards;
+    }
+    @keyframes menuStaggerUp {
+      to {
+        opacity: 1;
+        transform: none;
+      }
+    }
+    /* Focus hover effect using :has() */
+    ul.menu-list:has(li.menu-dish-item:hover) li.menu-dish-item:not(:hover) {
+      opacity: 0.4;
+      filter: blur(1px);
+      transition: opacity 0.2s, filter 0.2s;
+    }
+    ul.menu-list li.menu-dish-item:hover {
+      opacity: 1 !important;
+      filter: none !important;
+      background: rgba(255,255,255,0.12);
+      border-radius: 0.5em;
+      box-shadow: 0 2px 12px #c5a05933;
+      transition: background 0.2s, box-shadow 0.2s;
     }
     @media (max-width: 400px) {
       .menu-title {
@@ -88,18 +127,21 @@
     <!-- Content will be injected here -->
   </main>
 
+
   <footer class="w-full text-center py-4 mt-8 border-t border-[#C5A059] bg-cream">
-    <div class="mb-2 text-base font-semibold gold">Event Managed By Aryan's Event Organisers</div>
-    <div class="flex flex-col items-center gap-2">
-      <a class="whatsapp-btn" href="https://wa.me/917019972422?text=Got%20your%20number%20from%20smart%20menu" target="_blank" rel="noopener">
-        <svg width="22" height="22" fill="currentColor" viewBox="0 0 24 24"><path d="M12.004 2.003c-5.523 0-10 4.477-10 10 0 1.768.464 3.5 1.344 5.016l-1.41 5.164a1 1 0 0 0 1.23 1.23l5.164-1.41A9.963 9.963 0 0 0 12.004 22c5.523 0 10-4.477 10-10s-4.477-9.997-10-9.997zm0 18.001a7.963 7.963 0 0 1-4.09-1.16l-.292-.17-3.07.84.82-3.004-.19-.31A7.963 7.963 0 0 1 4.004 12c0-4.418 3.582-8 8-8s8 3.582 8 8-3.582 8.004-8 8.004zm4.29-5.71c-.23-.12-1.36-.67-1.57-.75-.21-.08-.36-.12-.51.12-.15.23-.58.75-.71.9-.13.15-.26.17-.48.06-.23-.12-.97-.36-1.85-1.13-.68-.6-1.14-1.34-1.28-1.56-.13-.23-.01-.35.1-.46.1-.1.23-.26.34-.39.11-.13.15-.23.23-.38.08-.15.04-.28-.02-.4-.06-.12-.51-1.23-.7-1.68-.18-.44-.37-.38-.51-.39-.13-.01-.28-.01-.43-.01-.15 0-.4.06-.61.28-.21.22-.8.78-.8 1.9 0 1.12.82 2.2.93 2.36.11.15 1.62 2.48 3.93 3.38.55.19.98.3 1.31.38.55.14 1.05.12 1.44.07.44-.07 1.36-.56 1.55-1.1.19-.54.19-1.01.13-1.1-.06-.09-.21-.15-.44-.27z"/></svg>
-        WhatsApp Abhilash
-      </a>
-      <a class="text-xs mt-2 underline dark-gold" href="https://wa.me/916363797685?text=I%20want%20a%20smart%20menu%20for%20my%20event" target="_blank" rel="noopener">
-        Powered by Blue Ticks Innovations PVT LTD
-      </a>
-    </div>
+    <a class="text-xs mt-2 underline dark-gold font-semibold" href="https://api.whatsapp.com/send/?phone=916363797685&text=I+want+a+smart+menu+for+my+event&type=phone_number&app_absent=0" target="_blank" rel="noopener">
+      Powered by Blue Ticks Innovations PVT LTD
+    </a>
   </footer>
+
+  <!-- Fixed bottom event manager bar -->
+  <div id="event-manager-bar" class="fixed bottom-0 left-0 w-full z-50 flex flex-col items-center justify-center bg-white/95 border-t border-[#C5A059] py-2 shadow-lg" style="display:none;">
+    <div class="text-base font-semibold gold mb-1">Event Managed By Aryan's Event Organisers</div>
+    <a class="whatsapp-btn" href="https://wa.me/917019972422?text=Got%20your%20number%20from%20smart%20menu" target="_blank" rel="noopener">
+      <svg width="22" height="22" fill="currentColor" viewBox="0 0 24 24"><path d="M12.004 2.003c-5.523 0-10 4.477-10 10 0 1.768.464 3.5 1.344 5.016l-1.41 5.164a1 1 0 0 0 1.23 1.23l5.164-1.41A9.963 9.963 0 0 0 12.004 22c5.523 0 10-4.477 10-10s-4.477-9.997-10-9.997zm0 18.001a7.963 7.963 0 0 1-4.09-1.16l-.292-.17-3.07.84.82-3.004-.19-.31A7.963 7.963 0 0 1 4.004 12c0-4.418 3.582-8 8-8s8 3.582 8 8-3.582 8.004-8 8.004zm4.29-5.71c-.23-.12-1.36-.67-1.57-.75-.21-.08-.36-.12-.51.12-.15.23-.58.75-.71.9-.13.15-.26.17-.48.06-.23-.12-.97-.36-1.85-1.13-.68-.6-1.14-1.34-1.28-1.56-.13-.23-.01-.35.1-.46.1-.1.23-.26.34-.39.11-.13.15-.23.23-.38.08-.15.04-.28-.02-.4-.06-.12-.51-1.23-.7-1.68-.18-.44-.37-.38-.51-.39-.13-.01-.28-.01-.43-.01-.15 0-.4.06-.61.28-.21.22-.8.78-.8 1.9 0 1.12.82 2.2.93 2.36.11.15 1.62 2.48 3.93 3.38.55.19.98.3 1.31.38.55.14 1.05.12 1.44.07.44-.07 1.36-.56 1.55-1.1.19-.54.19-1.01.13-1.1-.06-.09-.21-.15-.44-.27z"/></svg>
+      WhatsApp Abhilash
+    </a>
+  </div>
 
   <button id="dev-mode-btn" class="hidden-dev" onclick="toggleDevMode()">Dev Mode</button>
 
@@ -185,65 +227,86 @@
       render();
     }
 
-    // --- Fetch Time from World Time API ---
-    async function getKolkataTime() {
-      try {
-        const res = await fetch('https://worldtimeapi.org/api/timezone/Asia/Kolkata');
-        const data = await res.json();
-        return new Date(data.datetime);
-      } catch (e) {
-        // fallback: use local time + IST offset
-        const now = new Date();
-        const offset = 5.5 * 60 * 60 * 1000;
-        return new Date(now.getTime() + offset - now.getTimezoneOffset() * 60000);
-      }
+    // --- Get IST time using device local time only ---
+    function getKolkataTime() {
+      const now = new Date();
+      // IST is UTC+5:30, so adjust for local timezone offset
+      const utc = now.getTime() + (now.getTimezoneOffset() * 60000);
+      return new Date(utc + (5.5 * 60 * 60 * 1000));
     }
 
-    // --- Countdown Renderer ---
-    function renderCountdown(targetDate, now) {
-      const diff = targetDate - now;
-      if (diff <= 0) {
-        render();
-        return;
-      }
-      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-      const minutes = Math.floor((diff / (1000 * 60)) % 60);
-      const seconds = Math.floor((diff / 1000) % 60);
-
-      document.getElementById('main-content').innerHTML = `
-        <div class="flex flex-col items-center justify-center w-full h-[80vh] bg-[#C5A059]">
-          <div class="menu-title" style="color: #fff; text-shadow: 0 2px 8px #8E6F3E22;">GRIHAPRAVESHAM</div>
-          <div class="text-2xl md:text-3xl font-semibold mb-4 text-white">Event Starts In</div>
-          <div class="flex gap-4 md:gap-8 text-center">
-            <div>
-              <div class="text-5xl md:text-7xl font-bold text-white">${days}</div>
-              <div class="text-xs md:text-base font-semibold text-white">Days</div>
+    // --- Countdown Renderer (Smooth with requestAnimationFrame) ---
+    let countdownRAF = null;
+    function renderCountdown(targetDate) {
+      let timerContainer = document.getElementById('countdown-timer');
+      if (!timerContainer) {
+        document.getElementById('main-content').innerHTML = `
+          <div class="flex flex-col items-center justify-center w-screen h-screen bg-[#C5A059] p-0 m-0">
+            <div class="w-full flex flex-col items-center pt-8">
+              <div class="text-4xl md:text-6xl font-extrabold tracking-wide text-white mb-6 text-center" style="max-width:95vw;">NAVEEN JEWELLERS<br>WELCOMES YOU</div>
             </div>
-            <div>
-              <div class="text-5xl md:text-7xl font-bold text-white">${hours}</div>
-              <div class="text-xs md:text-base font-semibold text-white">Hours</div>
+            <div class="flex flex-col items-center justify-center flex-1 w-full">
+              <div class="flex gap-4 md:gap-8 text-center" id="countdown-timer">
+                <div>
+                  <div class="text-5xl md:text-7xl font-bold text-white" id="cd-days">0</div>
+                  <div class="text-xs md:text-base font-semibold text-white">Days</div>
+                </div>
+                <div>
+                  <div class="text-5xl md:text-7xl font-bold text-white" id="cd-hours">0</div>
+                  <div class="text-xs md:text-base font-semibold text-white">Hours</div>
+                </div>
+                <div>
+                  <div class="text-5xl md:text-7xl font-bold text-white" id="cd-minutes">0</div>
+                  <div class="text-xs md:text-base font-semibold text-white">Minutes</div>
+                </div>
+                <div>
+                  <div class="text-5xl md:text-7xl font-bold text-white" id="cd-seconds">0</div>
+                  <div class="text-xs md:text-base font-semibold text-white">Seconds</div>
+                </div>
+              </div>
             </div>
-            <div>
-              <div class="text-5xl md:text-7xl font-bold text-white">${minutes}</div>
-              <div class="text-xs md:text-base font-semibold text-white">Minutes</div>
-            </div>
-            <div>
-              <div class="text-5xl md:text-7xl font-bold text-white">${seconds}</div>
-              <div class="text-xs md:text-base font-semibold text-white">Seconds</div>
+            <div class="w-full flex flex-col items-center justify-end pb-8">
+              <div class="mb-2 text-base font-semibold text-white">Event Managed By Aryan's Event Organisers</div>
+              <a class="whatsapp-btn" style="background:#25D366;color:#fff;" href="https://wa.me/917019972422?text=Got%20your%20number%20from%20smart%20menu" target="_blank" rel="noopener">
+                <svg width="22" height="22" fill="currentColor" viewBox="0 0 24 24"><path d="M12.004 2.003c-5.523 0-10 4.477-10 10 0 1.768.464 3.5 1.344 5.016l-1.41 5.164a1 1 0 0 0 1.23 1.23l5.164-1.41A9.963 9.963 0 0 0 12.004 22c5.523 0 10-4.477 10-10s-4.477-9.997-10-9.997zm0 18.001a7.963 7.963 0 0 1-4.09-1.16l-.292-.17-3.07.84.82-3.004-.19-.31A7.963 7.963 0 0 1 4.004 12c0-4.418 3.582-8 8-8s8 3.582 8 8-3.582 8.004-8 8.004zm4.29-5.71c-.23-.12-1.36-.67-1.57-.75-.21-.08-.36-.12-.51.12-.15.23-.58.75-.71.9-.13.15-.26.17-.48.06-.23-.12-.97-.36-1.85-1.13-.68-.6-1.14-1.34-1.28-1.56-.13-.23-.01-.35.1-.46.1-.1.23-.26.34-.39.11-.13.15-.23.23-.38.08-.15.04-.28-.02-.4-.06-.12-.51-1.23-.7-1.68-.18-.44-.37-.38-.51-.39-.13-.01-.28-.01-.43-.01-.15 0-.4.06-.61.28-.21.22-.8.78-.8 1.9 0 1.12.82 2.2.93 2.36.11.15 1.62 2.48 3.93 3.38.55.19.98.3 1.31.38.55.14 1.05.12 1.44.07.44-.07 1.36-.56 1.55-1.1.19-.54.19-1.01.13-1.1-.06-.09-.21-.15-.44-.27z"/></svg>
+                WhatsApp Abhilash
+              </a>
             </div>
           </div>
-        </div>
-      `;
+        `;
+      }
+      // Cancel any previous animation frame
+      if (countdownRAF) cancelAnimationFrame(countdownRAF);
+      let last = {d: null, h: null, m: null, s: null};
+      function updateCountdown() {
+        const now = getKolkataTime();
+        const diff = targetDate - now;
+        if (diff <= 0) {
+          countdownRAF = null;
+          render();
+          return;
+        }
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const minutes = Math.floor((diff / (1000 * 60)) % 60);
+        const seconds = Math.floor((diff / 1000) % 60);
+        if (last.d !== days) { document.getElementById('cd-days').textContent = days; last.d = days; }
+        if (last.h !== hours) { document.getElementById('cd-hours').textContent = hours; last.h = hours; }
+        if (last.m !== minutes) { document.getElementById('cd-minutes').textContent = minutes; last.m = minutes; }
+        if (last.s !== seconds) { document.getElementById('cd-seconds').textContent = seconds; last.s = seconds; }
+        countdownRAF = requestAnimationFrame(updateCountdown);
+      }
+      countdownRAF = requestAnimationFrame(updateCountdown);
     }
 
     // --- Menu Renderer ---
     function renderMenu(title, items) {
+      // AOS: Animate On Scroll, fade-up for section, flip-up for items
       return `
-        <div class="w-full max-w-md mx-auto mb-8">
-          <div class="text-2xl md:text-3xl gold cinzel font-bold mb-2 text-center">${title}</div>
-          <ul class="bg-white/80 rounded-xl shadow p-4 text-base md:text-lg font-medium gold">
-            ${items.map(item => `<li class="border-b border-[#C5A059]/20 py-2 last:border-0">${item}</li>`).join('')}
+        <div class="w-full max-w-md mx-auto mb-8" data-aos="fade-up" data-aos-duration="700">
+          <div class="text-2xl md:text-3xl menu-section-title mb-2 text-center">${title}</div>
+          <ul class="bg-white/80 rounded-xl shadow p-4 text-base md:text-lg menu-list">
+            ${items.map((item, i) => `<li class="border-b border-[#C5A059]/20 py-2 last:border-0 menu-dish-item" style="animation-delay:${i*70+100}ms" data-aos="flip-up" data-aos-delay="${i*70+100}" data-aos-duration="600">${item}</li>`).join('')}
           </ul>
         </div>
       `;
@@ -254,7 +317,7 @@
       const main = document.getElementById('main-content');
       let now;
       if (devState === 0) {
-        now = await getKolkataTime();
+        now = getKolkataTime();
       } else {
         now = devState === 1 ? getISTDateObj('2026-01-24') : getISTDateObj('2026-01-25');
       }
@@ -262,37 +325,59 @@
       const jan25 = getISTDateObj('2026-01-25');
       const jan26 = getISTDateObj('2026-01-26');
 
+      // Hide event manager bar by default
+      const eventManagerBar = document.getElementById('event-manager-bar');
+      if (eventManagerBar) eventManagerBar.style.display = 'none';
+
       // State logic
-      if ((devState === 0 && now < jan24) || devState === 0 && isNaN(now)) {
-        // Show countdown
-        renderCountdown(jan24, now);
-        setTimeout(render, 1000);
+      if (typeof countdownRAF !== 'undefined' && countdownRAF) {
+        cancelAnimationFrame(countdownRAF);
+        countdownRAF = null;
+      }
+      if ((devState === 0 && now < jan24) || (devState === 0 && isNaN(now))) {
+        // Show countdown (no event manager bar)
+        renderCountdown(jan24);
       } else if ((devState === 0 && now >= jan24 && now < jan25) || devState === 1) {
-        // Show Jan 24 Dinner
+        // Show Jan 24 Dinner (Screen 2)
+        if (eventManagerBar) eventManagerBar.style.display = '';
         main.innerHTML = `
-          <div class="w-full flex flex-col items-center justify-center min-h-[80vh]">
-            <div class="menu-title">GRIHAPRAVESHAM</div>
+          <div class="w-full flex flex-col items-center justify-center min-h-[80vh] bg-gold text-white">
+            <div class="menu-title mt-8 md:mt-12 text-white">GRUHAPRAVESHAM</div>
             ${renderMenu('DINNER (Jan 24)', dinner24)}
+            <div class="w-full flex flex-col items-center mt-8 mb-2">
+              <a class="text-xs md:text-sm font-semibold tracking-wide underline" style="color:#fff;opacity:0.95;" href="https://api.whatsapp.com/send/?phone=916363797685&text=I+want+a+smart+menu+for+my+event&type=phone_number&app_absent=0" target="_blank" rel="noopener">Powered by Blue Ticks Innovations PVT LTD</a>
+            </div>
           </div>
         `;
+        document.body.classList.add('bg-gold');
+        document.body.classList.remove('bg-cream');
       } else if ((devState === 0 && now >= jan25 && now < jan26) || devState === 2) {
-        // Show Jan 25 menus
+        // Show Jan 25 menus (Screen 3)
+        if (eventManagerBar) eventManagerBar.style.display = '';
         main.innerHTML = `
-          <div class="w-full flex flex-col items-center justify-center min-h-[80vh]">
-            <div class="menu-title">GRIHAPRAVESHAM</div>
+          <div class="w-full flex flex-col items-center justify-center min-h-[80vh] bg-gold text-white">
+            <div class="menu-title mt-8 md:mt-12 text-white">GRUHAPRAVESHAM</div>
             ${renderMenu('BREAKFAST (Jan 25)', breakfast25)}
             ${renderMenu('BRUNCH (Jan 25)', brunch25)}
             ${renderMenu('LUNCH (Jan 25)', lunch25)}
+            <div class="w-full flex flex-col items-center mt-8 mb-2">
+              <a class="text-xs md:text-sm font-semibold tracking-wide underline" style="color:#fff;opacity:0.95;" href="https://api.whatsapp.com/send/?phone=916363797685&text=I+want+a+smart+menu+for+my+event&type=phone_number&app_absent=0" target="_blank" rel="noopener">Powered by Blue Ticks Innovations PVT LTD</a>
+            </div>
           </div>
         `;
+        document.body.classList.add('bg-gold');
+        document.body.classList.remove('bg-cream');
       } else {
         // After event
+        if (eventManagerBar) eventManagerBar.style.display = '';
         main.innerHTML = `
           <div class="w-full flex flex-col items-center justify-center min-h-[80vh]">
-            <div class="menu-title">GRIHAPRAVESHAM</div>
+            <div class="menu-title mt-8 md:mt-12">GRUHAPRAVESHAM</div>
             <div class="text-xl gold font-semibold mt-8">Thank you for attending!</div>
           </div>
         `;
+        document.body.classList.remove('bg-gold');
+        document.body.classList.add('bg-cream');
       }
     }
 
@@ -306,6 +391,8 @@
 
     // Call render on load
     render();
+    // Initialize AOS after DOM update
+    setTimeout(() => { if (window.AOS) AOS.init({ once: false, mirror: false }); }, 100);
   </script>
 </body>
 </html>
